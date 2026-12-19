@@ -1,0 +1,18 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps: 
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Show repo contents
+        run: ls -la
+
+      - name: Run quick smoke check
+        run: echo "CI pipeline ran successfully on $(date)!"
